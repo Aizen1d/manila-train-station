@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manila Train Station</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#ffffff;--fg:#111317;--muted:#4b525c;--soft:#eef1f5;--pale:#c9d8ea;--line:#e3e7ec;--blue:#0057a8;--navy:#1f3a68;--yellow:#ffd100;--grey:#5f656d;--dark:#1c2027;--ph:#fff6cc;--phfg:#6b5200}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:"Overpass","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.3}
+a{color:var(--blue)}
+</style>
+<style>
+/* polish: motion, hovers, details */
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+::selection{background:var(--yellow);color:var(--fg)}
+a:focus-visible,label:focus-visible,.store:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.navband{background:linear-gradient(115deg,transparent 0 9px,var(--yellow) 9px 13px,transparent 13px) left/26px 100% no-repeat,linear-gradient(115deg,transparent 0 13px,var(--blue) 13px 17px,transparent 17px) right/26px 100% no-repeat,var(--soft);scrollbar-width:none}
+.navband::-webkit-scrollbar{display:none}
+.navband a{position:relative;padding:6px 0}
+.navband a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.navband a:hover::after{transform:scaleX(1)}
+@media (max-width:620px){.topbar>div{gap:14px}.navband{gap:16px !important;font-size:14px !important}}
+/* store tiles */
+.store{position:relative;overflow:hidden;transition:background-color .2s,box-shadow .2s}
+.store::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(115deg,transparent 0 40%,rgba(255,255,255,.14) 40% 60%,transparent 60%);transition:left .35s}
+.store:hover{background:#2b2f35;box-shadow:inset 0 0 0 3px var(--yellow)}
+.store:hover::before{left:110%}
+.store.main:hover{background:var(--navy)}
+@media (max-width:559px){.store{height:88px}}
+@media (max-width:859px){.hero2 .stores{order:2}}
+.trailer{cursor:pointer;transition:filter .2s}
+.trailer:hover{filter:brightness(1.25)}
+/* links and buttons */
+.go{background:linear-gradient(var(--yellow),var(--yellow)) left bottom/0 100% no-repeat;transition:background-size .25s,color .2s;padding:2px 4px 6px}
+.go:hover{background-size:100% 100%;color:var(--fg)}
+#play>a{transition:background-color .2s,transform .2s}
+#play>a:hover{background:var(--navy);transform:translateY(-2px)}
+/* image blocks and cards */
+.pic .img,.tile .img,.ecard .img,.pane .img{transition:transform .35s}
+.pic:hover .img{transform:translate(-6px,-6px)}
+.tile,.ecard{transition:transform .25s,box-shadow .25s;background:#fff}
+.tile:hover,.ecard:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(17,19,23,.10)}
+.ecard .bar{transition:background-color .2s}
+.ecard:hover .bar{background:var(--yellow)}
+.faq{background-image:linear-gradient(115deg,transparent 0 30%,rgba(255,255,255,.12) 30% 34%,transparent 34%) !important;background-color:var(--blue) !important;transition:background-color .2s}
+.faq:hover{background-color:var(--navy) !important}
+.tablist label{transition:background-color .2s,color .2s}
+.tablist label:hover{background:#e6ebf1}
+@media (max-width:859px){.tablist label{padding:12px 4px;font-size:15px}}
+/* events strip */
+.cards{scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--yellow) var(--soft)}
+.ecard{scroll-snap-align:start}
+.cards::-webkit-scrollbar{height:8px}
+.cards::-webkit-scrollbar-track{background:var(--soft)}
+.cards::-webkit-scrollbar-thumb{background:var(--yellow)}
+@media (max-width:620px){.cards{grid-auto-columns:82%}}
+/* quotes */
+.q{transition:transform .25s}
+.q:hover{transform:rotate(-1deg) translateY(-3px)}
+@media (min-width:860px){.say .q:nth-child(3){margin-top:40px}}
+/* back to top */
+.totop{position:fixed;right:16px;bottom:16px;z-index:6;width:44px;height:44px;background:var(--yellow);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:background-color .2s}
+.totop::before{content:"";width:12px;height:12px;border-left:3px solid var(--navy);border-top:3px solid var(--navy);transform:translateY(3px) rotate(45deg)}
+.totop:hover{background:var(--blue)}
+.totop:hover::before{border-color:#fff}
+/* footer route line */
+.route{height:34px;background:var(--dark);background-image:radial-gradient(circle at center,#fff 0 5px,var(--yellow) 5px 8px,transparent 8.5px),linear-gradient(var(--yellow),var(--yellow));background-size:120px 34px,100% 3px;background-position:20px center,0 center;background-repeat:repeat-x,no-repeat}
+/* entrance motion */
+@media (prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@supports (animation-timeline:view()){
+.feat>div,.tile,.ecard,.q,.sec-h,.tabwrap,.tl,.menu,#play>*{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
+</style>
+<style>
+/* scroll train: navbar gives way to a progress track */
+.topbar{position:fixed !important;left:0;right:0;transition:transform .3s}
+header{padding-top:46px}
+.track{position:fixed;top:0;left:0;right:0;z-index:4;height:40px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.08);display:none}
+.track .rail{position:absolute;left:16px;right:16px;top:27px;height:3px;background:var(--line)}
+.track .fill{position:absolute;inset:0 auto 0 0;width:100%;background:var(--yellow);transform-origin:left;transform:scaleX(var(--p,0))}
+.track .stop{position:absolute;top:-4px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#fff;border:3px solid var(--navy)}
+.track .stop span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;text-decoration:none}
+.track .stop:hover span{color:var(--blue)}
+.track .train{position:absolute;top:-14px;left:0;width:64px;height:20px;transform:translateX(calc(var(--p,0) * (100vw - 96px)))}
+.track .train svg{display:block;width:64px;height:20px}
+.track .gtitle{display:none;position:absolute;left:16px;top:4px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+body:has(#guide:target) .track .stop,body:has(#guide :target) .track .stop{display:none}
+body:has(#guide:target) .track .gtitle,body:has(#guide :target) .track .gtitle{display:block}
+@media (max-width:620px){.track .stop span{display:none}}
+@supports (animation-timeline:scroll()){
+.track{display:block;animation:trackin linear both;animation-timeline:scroll(root);animation-range:120px 200px}
+.topbar{animation:barout linear both;animation-timeline:scroll(root);animation-range:120px 200px}
+.track .fill{animation:fill linear both;animation-timeline:scroll(root)}
+.track .train{animation:ride linear both;animation-timeline:scroll(root)}
+@keyframes trackin{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes barout{from{transform:none}to{transform:translateY(-100%)}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ride{from{transform:translateX(0)}to{transform:translateX(calc(100vw - 96px))}}
+}
+html.js .track{display:block}
+html.nosd.down .topbar{transform:translateY(-100%)}
+.track .train svg{transition:transform .25s}
+html.back .track .train svg{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){.topbar{transition:none}}
+</style>
+</head>
+<body>
+<div class="track" aria-hidden="true"><span class="gtitle">Player guide</span><div class="rail"><div class="fill"></div>
+<a class="stop" href="#roles" style="left:22%"><span>Roles</span></a>
+<a class="stop" href="#day" style="left:45%"><span>Service day</span></a>
+<a class="stop" href="#events" style="left:62%"><span>Events</span></a>
+<a class="stop" href="#more" style="left:80%"><span>Progress</span></a>
+<a class="stop" href="#play" style="left:100%"><span>Play</span></a>
+<div class="train"><svg viewBox="0 0 64 20"><rect x="1" y="2" width="52" height="15" rx="2" fill="#0057a8"/><path d="M53 2h4c3 0 6 4 6 8v7H53z" fill="#1f3a68"/><path d="M55 4h2c2 0 3.5 2.5 4 5h-6z" fill="#cfe3f7"/><rect x="1" y="12" width="62" height="2.5" fill="#ffd100"/><g fill="#cfe3f7"><rect x="5" y="5" width="7" height="5" rx="1"/><rect x="15" y="5" width="7" height="5" rx="1"/><rect x="25" y="5" width="7" height="5" rx="1"/><rect x="35" y="5" width="7" height="5" rx="1"/><rect x="45" y="5" width="5" height="5" rx="1"/></g><g fill="#111317"><circle cx="11" cy="18.5" r="1.5"/><circle cx="19" cy="18.5" r="1.5"/><circle cx="41" cy="18.5" r="1.5"/><circle cx="49" cy="18.5" r="1.5"/></g></svg></div>
+</div></div>
+<header>
+<div class="topbar" style="position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.08)">
+<div style="max-width:1040px;margin:0 auto;padding:0 16px;height:46px;display:flex;align-items:center;gap:28px">
+<a href="#top" style="display:flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none;font-weight:800;font-size:20px;white-space:nowrap"><span style="width:16px;height:16px;border-radius:50%;background:var(--blue);box-shadow:6px 6px 0 -2px var(--yellow)"></span>Manila<span style="color:var(--blue);font-style:italic">.station</span></a>
+<nav class="navband" style="display:flex;align-items:center;height:30px;padding:0 26px;gap:22px;font-size:15px;overflow-x:auto;white-space:nowrap"><a href="#roles" style="color:var(--fg);text-decoration:none">Roles</a><a href="#events" style="color:var(--fg);text-decoration:none">Events</a><a href="#more" style="color:var(--fg);text-decoration:none">Progress</a><a href="#day" style="color:var(--fg);text-decoration:none">Service day</a><a href="#guide" style="color:var(--fg);text-decoration:none">Guide</a><a href="#play" style="color:var(--blue);text-decoration:none;font-weight:700">Play</a></nav>
+</div>
+</div>
+<div id="top" style="position:relative;max-width:1040px;margin:0 auto;padding:24px 16px 0">
+<div style="display:grid;grid-template-columns:1fr;gap:16px">
+<div style="aspect-ratio:16/9;background:var(--soft);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background-image:repeating-linear-gradient(115deg,transparent 0 46%,var(--yellow) 46% 47%,transparent 47% 100%)"><span style="background:var(--ph);color:var(--phfg);padding:3px 10px;border-radius:3px">Hero art: a train on the elevated line above EDSA</span></div>
+</div>
+</div>
+</header>
+
+<style>
+.hero2{max-width:1040px;margin:0 auto;padding:16px 16px 0;display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:860px){.hero2{grid-template-columns:2fr 1fr;align-items:end;margin-top:-210px;position:relative}}
+.stores{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media (min-width:560px){.stores{grid-template-columns:repeat(4,1fr)}}
+.store{background:var(--grey);color:#fff;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:.02em;height:72px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px}
+.store.main{background:var(--blue)}
+.news{background:#fff;border-top:4px solid var(--blue);border-bottom:12px solid var(--yellow);padding:22px 20px 18px;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.news h2{margin:0 0 10px;font-size:26px;font-weight:800;color:var(--navy)}
+.news div{margin:0 0 10px;font-size:16px}
+.news small{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ph{background:var(--ph);color:var(--phfg);padding:1px 6px;border-radius:3px;font-size:.92em}
+</style>
+<section class="hero2">
+<div class="stores rise" style="--d:.3s">
+<a class="store main" href="#play">ROBLOX</a>
+<div class="store">PC</div>
+<div class="store">PHONE</div>
+<div class="store">TABLET</div>
+</div>
+<div>
+<div class="news rise" style="--d:.15s">
+<h2>Latest News</h2>
+<div><span class="ph">Update title</span><small>Date</small></div>
+<div><span class="ph">Update title</span><small>Date</small></div>
+</div>
+<div class="trailer rise" style="--d:.25s;aspect-ratio:16/9;background:var(--dark);margin-top:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700"><span style="width:0;height:0;border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-right:12px"></span>Trailer</div>
+</div>
+</section>
+
+<style>
+.feat{max-width:1040px;margin:0 auto;padding:110px 16px 40px;display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+@media (min-width:860px){.feat{grid-template-columns:360px 1fr;gap:80px}.feat.flip{grid-template-columns:1fr 360px}.feat.flip .pic{order:-1}}
+.feat h2,.sec-h{font-size:40px;font-weight:700;line-height:1.1;margin:0 0 24px;letter-spacing:-.005em}
+.feat p{margin:0 0 56px}
+.go{display:inline-block;font-size:18px;color:var(--blue);text-decoration:none;padding-bottom:6px;border-bottom:2px solid var(--yellow)}
+.pic{position:relative}
+.pic .img{position:relative;z-index:1;aspect-ratio:4/3;background:var(--soft);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px}
+.pic .back{position:absolute;z-index:0;background:var(--pale);top:16%;bottom:-8%;left:12%;right:-100vw}
+.feat.flip .pic .back{left:-100vw;right:12%}
+</style>
+<section class="feat">
+<div>
+<h2>Commute like a local</h2>
+<p>Top up at the ticket booth, clear the bag check and tap in. Ride to your stop, step off on the right platform and tap out. Every finished trip pays, and regulars climb from New Commuter to EDSA Veteran.</p>
+<a class="go" href="#roles">see all roles →</a>
+</div>
+<div class="pic"><div class="back"></div><div class="img"><span class="ph">Tapping in at the gate</span></div></div>
+</section>
+
+<section class="feat flip">
+<div class="pic"><div class="back"></div><div class="img"><span class="ph">Cab lever and green stop box</span></div></div>
+<div>
+<h2>Hit the green box</h2>
+<p>Work the lever through power and brake, wait for a green signal and stop with every door lined up. Perfect, on-time runs pay best. Then take the turnaround loop and serve the other side.</p>
+<a class="go" href="#roles">about the Driver →</a>
+</div>
+</section>
+
+<section class="feat">
+<div>
+<h2>Keep the station running</h2>
+<p>Check bags at the X-ray, count change at the ticket window, mop spills before the rush or sell siomai from your own stall. When nobody takes a post, computer-run staff keep things moving.</p>
+<a class="go" href="#roles">station jobs →</a>
+</div>
+<div class="pic"><div class="back"></div><div class="img"><span class="ph">Bag X-ray or ticket window</span></div></div>
+</section>
+
+<style>
+.more{max-width:1040px;margin:0 auto;padding:110px 16px 90px}
+.more .sec-h{padding-left:16px}
+.tiles{display:grid;grid-template-columns:1fr;position:relative}
+@media (min-width:860px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile .img{aspect-ratio:16/10;background:var(--soft);display:flex;align-items:center;justify-content:center;border-right:1px solid #fff}
+.tile h3{font-size:22px;font-weight:700;margin:22px 16px 10px}
+.tile p{margin:0 16px 24px}
+.faq{display:none}
+@media (min-width:860px){.faq{display:flex;position:absolute;top:0;left:100%;width:100vw;aspect-ratio:auto;height:calc((1040px - 32px)/3*10/16);background:var(--blue);color:#fff;text-decoration:none;align-items:center;padding-left:50px;font-size:18px}}
+</style>
+<section id="more" class="more">
+<h2 class="sec-h">And more</h2>
+<div class="tiles">
+<div class="tile"><div class="img"><span class="ph">Honor ring</span></div><h3>Honor</h3><p>Play fair and stay in the green zone to unlock every role and your full closing wage. Speeding, skipping stations or jumping the gate costs you.</p></div>
+<div class="tile"><div class="img"><span class="ph">Rank badges</span></div><h3>Ranks</h3><p>Every job has four ranks. Climb for better pay and new uniform details, from bronze chevrons to gold stars on both sleeves.</p></div>
+<div class="tile"><div class="img"><span class="ph">Day summary</span></div><h3>Employee of the Day</h3><p>The top earner in each staff role at closing wins a bonus and carries the title into the next day on that server.</p></div>
+<a class="faq" href="#guide">Player guide →</a>
+</div>
+</section>
+
+<style>
+.band{background-color:#2b2f35;background-image:linear-gradient(115deg,transparent 0 18%,var(--yellow) 18% 21%,transparent 21% 78%,var(--yellow) 78% 81%,transparent 81%);padding:60px 0 80px}
+.band .in{max-width:1040px;margin:0 auto;padding:0 16px}
+.band .sec-h{color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.tabs input{position:absolute;opacity:0;pointer-events:none}
+.tabwrap{display:grid;grid-template-columns:1fr;background:#fff}
+@media (min-width:860px){.tabwrap{grid-template-columns:172px 1fr}}
+.tablist{display:grid;grid-template-columns:repeat(3,1fr)}
+@media (min-width:860px){.tablist{grid-template-columns:1fr;border-right:6px solid var(--yellow)}}
+.tablist label{cursor:pointer;background:#cfd6df;color:var(--navy);text-align:center;padding:18px 6px;font-size:17px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tablist label i{width:30px;height:30px;border-radius:6px;background:var(--navy);opacity:.75;display:block}
+.panes{display:grid}
+.pane{display:none;grid-template-columns:1fr;min-height:340px}
+@media (min-width:860px){.pane{grid-template-columns:1fr 1fr}}
+.pane .txt{padding:28px 30px}
+.pane h3{font-size:36px;font-weight:700;margin:0 0 20px}
+.pane .rank{color:var(--muted);margin:-10px 0 16px;font-size:14px}
+.pane .img{background:var(--pale);display:flex;align-items:center;justify-content:center;min-height:220px}
+#t1:checked~.tabwrap .p1,#t2:checked~.tabwrap .p2,#t3:checked~.tabwrap .p3,#t4:checked~.tabwrap .p4,#t5:checked~.tabwrap .p5,#t6:checked~.tabwrap .p6{display:grid}
+#t1:checked~.tabwrap .l1,#t2:checked~.tabwrap .l2,#t3:checked~.tabwrap .l3,#t4:checked~.tabwrap .l4,#t5:checked~.tabwrap .l5,#t6:checked~.tabwrap .l6{background:#fff;color:var(--fg)}
+#t1:checked~.tabwrap .l1 i,#t2:checked~.tabwrap .l2 i,#t3:checked~.tabwrap .l3 i,#t4:checked~.tabwrap .l4 i,#t5:checked~.tabwrap .l5 i,#t6:checked~.tabwrap .l6 i{background:var(--fg);opacity:1}
+</style>
+<section id="roles" class="band">
+<div class="in tabs">
+<h2 class="sec-h">Six roles</h2>
+<input type="radio" name="role" id="t1" checked><input type="radio" name="role" id="t2"><input type="radio" name="role" id="t3"><input type="radio" name="role" id="t4"><input type="radio" name="role" id="t5"><input type="radio" name="role" id="t6">
+<div class="tabwrap">
+<div class="tablist">
+<label class="l1" for="t1"><i></i>Passenger</label>
+<label class="l2" for="t2"><i></i>Driver</label>
+<label class="l3" for="t3"><i></i>Guard</label>
+<label class="l4" for="t4"><i></i>Ticket seller</label>
+<label class="l5" for="t5"><i></i>Janitor</label>
+<label class="l6" for="t6"><i></i>Vendor</label>
+</div>
+<div class="panes">
+<div class="pane p1"><div class="txt"><h3>Passenger</h3><p class="rank">Open to everyone</p><p>Your starting card already covers two rides. Finish trips, earn pesos, grab a snack before boarding and keep your daily streak alive.</p></div><div class="img"><span class="ph">Passenger</span></div></div>
+<div class="pane p2"><div class="txt"><h3>Driver</h3><p class="rank">Trainee Driver to Chief Driver</p><p>Take one of two trains, give riders their boarding time, go on green and stop with every door lined up. Needs green honor.</p></div><div class="img"><span class="ph">Driver</span></div></div>
+<div class="pane p3"><div class="txt"><h3>Guard</h3><p class="rank">Trainee Guard to Head Guard</p><p>Spot the firecrackers and open milk tea at the X-ray, then chase down fare evaders who jump the gate.</p></div><div class="img"><span class="ph">Guard</span></div></div>
+<div class="pane p4"><div class="txt"><h3>Ticket seller</h3><p class="rank">Trainee Cashier to Booth Supervisor</p><p>Sell singles, new cards and reloads at the window, and count out the right sukli fast.</p></div><div class="img"><span class="ph">Ticket seller</span></div></div>
+<div class="pane p5"><div class="txt"><h3>Janitor</h3><p class="rank">Trainee Janitor to Head Janitor</p><p>Pick up litter, mop spills behind a wet-floor sign and keep both CRs clean through the rush.</p></div><div class="img"><span class="ph">Janitor</span></div></div>
+<div class="pane p6"><div class="txt"><h3>Vendor</h3><p class="rank">New Vendor to Stall Master</p><p>Run a siomai or hotdog stall, stock up before lunch and serve orders quickly for the best pay.</p></div><div class="img"><span class="ph">Vendor</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.day{max-width:1040px;margin:0 auto;padding:100px 16px 20px}
+.tl{display:grid;grid-template-columns:1fr;gap:0;border-top:6px solid var(--navy);margin-top:8px}
+@media (min-width:760px){.tl{grid-template-columns:5fr 9fr 5fr 5fr 2fr}}
+.ph2{padding:16px 14px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ph2.rush{border-top:6px solid var(--yellow);margin-top:-6px}
+.ph2 small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ph2 b{display:block;font-size:18px;margin-bottom:6px}
+.ph2 p{margin:0;color:var(--muted);font-size:14px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:40px}
+.menu div{background:var(--soft);padding:14px 14px 12px;border-bottom:4px solid var(--blue)}
+.menu b{display:block;font-size:16px}
+.menu span{color:var(--muted);font-size:14px}
+</style>
+<section id="day" class="day">
+<h2 class="sec-h">One day, about 25 minutes</h2>
+<p style="max-width:460px;margin:0 0 30px">Every server shares the same clock. Rush hours bring crowds, bags, orders and messes faster. At 9 PM the trains park and everyone gets a day summary.</p>
+<div class="tl">
+<div class="ph2 rush"><small>8 AM</small><b>Morning rush</b><p>Crowds at every gate.</p></div>
+<div class="ph2"><small>10 AM</small><b>Midday</b><p>Lunch orders and most random events.</p></div>
+<div class="ph2 rush"><small>5 PM</small><b>Evening rush</b><p>The second peak.</p></div>
+<div class="ph2"><small>7 PM</small><b>Last trips</b><p>Snack and drink runs.</p></div>
+<div class="ph2"><small>9 PM</small><b>Close</b><p>Wages paid.</p></div>
+</div>
+<div class="menu">
+<div><b>₱15</b><span>Single journey</span></div>
+<div><b>₱45</b><span>For each finished trip</span></div>
+<div><b>₱25</b><span>Siomai</span></div>
+<div><b>₱15</b><span>Gulaman or water</span></div>
+<div><b>₱20</b><span>Hotdog on a stick</span></div>
+</div>
+</section>
+
+<style>
+.ev{max-width:1040px;margin:0 auto;padding:100px 16px 70px}
+.cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:16px;overflow-x:auto;padding-bottom:14px}
+.ecard .img{aspect-ratio:16/10;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.ecard .bar{height:6px;background:var(--navy)}
+.ecard:first-child .bar{background:var(--yellow)}
+.ecard h3{font-size:22px;font-weight:700;color:var(--navy);margin:14px 0 6px}
+.ecard p{margin:0;color:var(--muted)}
+</style>
+<section id="events" class="ev">
+<h2 class="sec-h">Random events</h2>
+<div class="cards">
+<div class="ecard"><div class="img"><span class="ph">Lost Child</span></div><div class="bar"></div><h3>Lost Child</h3><p>Lead a missing child or parent back to the booth.</p></div>
+<div class="ecard"><div class="img"><span class="ph">Found Bag</span></div><div class="bar"></div><h3>Found Bag</h3><p>Report it, check the tag and return it to its owner.</p></div>
+<div class="ecard"><div class="img"><span class="ph">Flooding</span></div><div class="bar"></div><h3>Flooding</h3><p>Cone the wet stairs, guide people around and mop up.</p></div>
+<div class="ecard"><div class="img"><span class="ph">Scanner outage</span></div><div class="bar"></div><h3>Scanner outage</h3><p>Check bags by hand and catch the thief in the crowd.</p></div>
+<div class="ecard"><div class="img"><span class="ph">Train malfunction</span></div><div class="bar"></div><h3>Train malfunction</h3><p>Walk stranded riders along the safe walkway.</p></div>
+</div>
+</section>
+
+<style>
+.say{background:var(--soft);background-image:linear-gradient(115deg,transparent 0 60%,var(--pale) 60%);padding:70px 0}
+.say .in{max-width:1040px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:860px){.say .in{grid-template-columns:repeat(3,1fr)}.say .q:nth-child(2){margin-top:80px}}
+.q{background:#fff;border-bottom:6px solid var(--yellow);padding:16px 14px 10px}
+.q b{display:block;font-size:16px;margin-bottom:8px}
+.q span{display:block;text-align:right;color:var(--blue)}
+</style>
+<section class="say">
+<div class="in">
+<div class="q"><b>“Dito po.”</b><span>This way, please</span></div>
+<div class="q"><b>“Kulang po ang sukli.”</b><span>The change is short</span></div>
+<div class="q"><b>“Wait behind the yellow line.”</b><span>Platform tip</span></div>
+</div>
+</section>
+
+<section id="play" style="max-width:1040px;margin:0 auto;padding:90px 16px">
+<h2 class="sec-h" style="margin-bottom:14px">Next train is boarding</h2>
+<p style="margin:0 0 26px;max-width:420px">Free on Roblox for PC, phone and tablet, with text in English, Filipino or both.</p>
+<a href="#play" style="display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:22px 40px;border-bottom:6px solid var(--yellow)">PLAY ON ROBLOX</a>
+<p style="margin:22px 0 0"><a class="go" href="#guide">read the player guide →</a></p>
+<p style="font-size:13px;color:var(--muted);margin-top:14px">Button link: <span class="ph">your Roblox game link</span></p>
+</section>
+
+<style>
+@supports selector(:has(a)){
+#guide{display:none}
+body:has(#guide:target) #guide,body:has(#guide :target) #guide{display:block}
+body:has(#guide:target)>section,body:has(#guide :target)>section,body:has(#guide:target) header #top,body:has(#guide :target) header #top{display:none}
+}
+#guide{border-top:1px solid var(--line);scroll-margin-top:46px}
+#guide section{scroll-margin-top:60px}
+</style>
+<style>
+.layout{max-width:1100px;margin:0 auto;padding:0 16px 80px;display:grid;grid-template-columns:1fr;gap:40px}
+@media (min-width:900px){.layout{grid-template-columns:210px 1fr;gap:56px}}
+.toc{font-size:14px}
+@media (min-width:900px){.toc{position:sticky;top:70px;align-self:start}}
+.toc b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.toc a{display:block;color:var(--fg);text-decoration:none;padding:5px 0 5px 10px;border-left:2px solid var(--line)}
+.toc a:hover{border-left-color:var(--yellow);color:var(--blue)}
+@media (max-width:899px){.toc{columns:2;background:var(--soft);padding:16px}}
+main section{padding:8px 0 40px;border-bottom:1px solid var(--line);margin-bottom:40px}
+main h2{font-size:32px;font-weight:700;line-height:1.15;margin:0 0 16px}
+main h2::before{content:"";display:block;width:36px;height:4px;background:var(--yellow);margin-bottom:14px}
+main h3{font-size:20px;font-weight:700;margin:26px 0 8px;color:var(--navy)}
+main p{margin:0 0 12px;max-width:680px}
+main ol,main ul{margin:0 0 14px;padding-left:22px;max-width:680px}
+main li{margin-bottom:6px}
+.tbl{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
+th{text-align:left;background:var(--soft);font-weight:700;padding:9px 10px;border-bottom:2px solid var(--blue)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tip{background:var(--soft);border-left:4px solid var(--yellow);padding:12px 14px;margin:12px 0 16px;max-width:680px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chips span{font-size:13px;padding:4px 10px;background:var(--soft);border-radius:999px}
+.g{color:#1b7a3a;font-weight:700}.y{color:#8a6d00;font-weight:700}.r{color:#b3261e;font-weight:700}
+</style>
+<div id="guide">
+<div style="max-width:1100px;margin:0 auto;padding:40px 16px 32px">
+<a href="#top" style="font-size:14px;text-decoration:none">← Back to the game page</a>
+<h1 style="font-size:clamp(34px,7vw,52px);font-weight:800;line-height:1.05;margin:18px 0 14px">Player guide</h1>
+<p style="margin:0;max-width:600px;color:var(--muted);font-size:17px">Everything you need to ride, drive and work the line. Pay amounts are base values in pesos before rank bonuses. Clock times are in-game, and other durations are real time.</p>
+</div>
+<div class="layout">
+<nav class="toc">
+<b>Contents</b>
+<a href="#start">Getting started</a>
+<a href="#controls">Controls</a>
+<a href="#route">Route and service day</a>
+<a href="#passenger">Passenger</a>
+<a href="#driver">Driver</a>
+<a href="#guard">Guard</a>
+<a href="#ticket">Ticket seller</a>
+<a href="#janitor">Janitor</a>
+<a href="#vendor">Vendor</a>
+<a href="#pesos">Pesos and wages</a>
+<a href="#honor">Honor</a>
+<a href="#ranks">Ranks and awards</a>
+<a href="#g-events">Random events</a>
+<a href="#needs">Needs and food</a>
+<a href="#settings">Settings</a>
+<a href="#saving">What carries over</a>
+<a href="#glossary">Glossary</a>
+<a href="#faq">FAQ</a>
+</nav>
+<main>
+
+<section id="start">
+<h2>Getting started</h2>
+<ol>
+<li>Wait for <b>Loading assets</b> to finish, then choose <b>Play</b> on the title screen.</li>
+<li>Pick a role card under <b>Choose a role</b> and press <b>Play</b> again.</li>
+<li>New Passengers start at street level on the North Ave boarding side. Head upstairs, follow the signs and check <b>Missions</b> for your destination.</li>
+<li>For a station job, choose <b>Auto</b> or pick a station, side and stall. North and South mean directions.</li>
+<li>Change jobs anytime with <b>Role</b>. There's no wait between switches, but finish a handover first if you want credit.</li>
+</ol>
+<div class="tip">A good first loop: ride from North Avenue to Quezon Avenue, then cross to the other side and ride back. Your starting card covers two rides.</div>
+<p>Short tips like “Hold to tap in” and “Stop in the green box” pop up at the right moments. The HUD shows Settings, the clock, your pesos, rank and honor.</p>
+</section>
+
+<section id="controls">
+<h2>Controls</h2>
+<div class="tbl"><table>
+<tr><th>Action</th><th>PC</th><th>Phone or tablet</th></tr>
+<tr><td>Interact</td><td>E or click the prompt</td><td>Tap the prompt</td></tr>
+<tr><td>Timed action</td><td>Hold the key until the bar fills</td><td>Touch and hold</td></tr>
+<tr><td>Sprint</td><td>Hold left Shift</td><td>Tap <b>Run</b> to toggle</td></tr>
+<tr><td>Sit or stand on a train</td><td>Walk into a free seat, jump to stand</td><td>Walk up, jump to stand</td></tr>
+<tr><td>Train lever</td><td>W up a notch, S down a notch</td><td>Drag the lever</td></tr>
+<tr><td>Train doors</td><td>F or <b>Doors</b></td><td><b>Doors</b></td></tr>
+<tr><td>Restock at supply box</td><td>Hold R</td><td>Hold <b>Restock</b></td></tr>
+<tr><td>Equip food</td><td>1–4 or click a slot</td><td>Tap a slot</td></tr>
+<tr><td>Eat or drink</td><td>Left-click away from menus</td><td>Tap away from menus</td></tr>
+</table></div>
+<p>Gamepads work for many actions: X for prompts, L3 to toggle sprint, Y to restock, L1/R1 to cycle food and R2 to eat.</p>
+<p>For holds, get close, face the object and stay until it finishes. Litter only needs a quick press. Sprint lasts about 5 seconds from full stamina and starts recharging a second after you stop.</p>
+</section>
+
+<section id="route">
+<h2>Route and service day</h2>
+<div class="tbl"><table>
+<tr><th>Station</th><th>Board here</th><th>Get off here</th></tr>
+<tr><td>E1 · North Avenue</td><td>Southbound (SB), toward Quezon Ave</td><td>Northbound (NB), exit only</td></tr>
+<tr><td>E2 · Quezon Avenue</td><td>Northbound (NB), toward North Ave</td><td>Southbound (SB), exit only</td></tr>
+</table></div>
+<p>If a gate says “Trains end here. Board on the other side”, go back to the concourse and cross over. Two trains with three cars each run the line, turning around on loops at both ends.</p>
+<h3>Service day</h3>
+<div class="tbl"><table>
+<tr><th>Phase</th><th>Clock</th><th class="n">Real time</th></tr>
+<tr><td>Morning rush</td><td>8 AM–10 AM</td><td class="n">5 min</td></tr>
+<tr><td>Midday</td><td>10 AM–5 PM</td><td class="n">9.5 min</td></tr>
+<tr><td>Evening rush</td><td>5 PM–7 PM</td><td class="n">5 min</td></tr>
+<tr><td>Evening and last trip</td><td>7 PM–9 PM</td><td class="n">5 min</td></tr>
+<tr><td>Closing</td><td>9 PM</td><td class="n">30 s</td></tr>
+</table></div>
+<p>Rush hours bring bags, ticket buyers, food orders and messes faster. <b>Closing at 9 PM</b> shows at 8:30 PM. At closing, trains park and you see the <b>Day summary</b>, then choose <b>Continue as</b> your role or <b>Switch role</b>. Service restarts at 8 AM.</p>
+</section>
+
+<section id="passenger">
+<h2>Passenger</h2>
+<p>Open to everyone. Your goal shows as <b>Ride to North Ave</b> or <b>Ride to Quezon Ave</b>.</p>
+<ol>
+<li>Check your destination and card balance. Visit the ticket booth if needed.</li>
+<li>Go through security. A bag check can stop you for up to 8 seconds.</li>
+<li>Hold <b>Tap in</b> at a gate on the boarding side for 2 seconds. Look for <b>Fare −₱15</b> or <b>Ticket used</b>.</li>
+<li>Wait behind the yellow line, board, and sit or stand.</li>
+<li>Step off onto your destination platform, then hold <b>Tap out</b> at the exit gate.</li>
+</ol>
+<p>A finished trip pays ₱45 (₱30 after the fare) and can add 1 honor. Your next mission starts right away from where you are.</p>
+</section>
+
+<section id="driver">
+<h2>Driver</h2>
+<p>Needs green honor (80+). There are two trains, so up to two Drivers. If both are taken, join the line and ride as a Passenger. An NPC drives until a station handover, then press <b>Get ready</b>.</p>
+<ol>
+<li>Give riders the full boarding time, at least 20 seconds, then close with <b>Doors</b> or F.</li>
+<li>Wait for green. Red is <b>STOP</b>, yellow is <b>CAUTION</b>, green is <b>CLEAR</b>.</li>
+<li>Power up through P1–P3, coast on N, brake through B1–B4.</li>
+<li>Brake before the green box and stop fully with every door lined up, then open the doors.</li>
+<li>After the turnaround loop, serve the opposite platform.</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>Section</th><th class="n">Speed limit</th></tr>
+<tr><td>Open main line</td><td class="n">60 km/h</td></tr>
+<tr><td>S-curve</td><td class="n">45 km/h</td></tr>
+<tr><td>Turnaround loop</td><td class="n">30 km/h</td></tr>
+</table></div>
+<h3>Stop pay</h3>
+<div class="tbl"><table>
+<tr><th>Result</th><th>Alignment</th><th class="n">On time</th><th class="n">Late</th><th class="n">Very late</th></tr>
+<tr><td>Perfect</td><td>All doors, within 1 stud</td><td class="n">₱12</td><td class="n">₱6</td><td class="n">₱0</td></tr>
+<tr><td>Good</td><td>All doors, 1–2 studs</td><td class="n">₱10</td><td class="n">₱5</td><td class="n">₱0</td></tr>
+<tr><td>Okay</td><td>All doors, over 2 studs</td><td class="n">₱6</td><td class="n">₱3</td><td class="n">₱0</td></tr>
+<tr><td>Bad</td><td>Missed doors or skipped stop</td><td class="n">₱0</td><td class="n">₱0</td><td class="n">₱0</td></tr>
+</table></div>
+<p>A <b>Smooth trip</b> adds ₱3 for an on-time Perfect or Good stop with no speeding. If you sit still for 10 seconds once you're free to go, you get a warning, and at 25 seconds an NPC takes over.</p>
+</section>
+
+<section id="guard">
+<h2>Guard</h2>
+<p>Needs 66+ honor. Four X-ray desks, one per direction at each station. Pick a desk or Auto.</p>
+<ol>
+<li>Inspect each bag's 3–6 items. Tap a prohibited item to circle it, then <b>Flag bag</b>, or choose <b>Bag is clear</b>.</li>
+<li>When you see <b>Fare evader at Gate…</b>, find the highlighted evader and hold <b>Apprehend</b> for 1.5 seconds.</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>Flag these</th><th>Allowed</th></tr>
+<tr><td>Firecrackers, balloon, open milk tea, cat, wrapped gift</td><td>Umbrella, bottle, phone, book, lunchbox, wallet, keys, fan, towel, snack</td></tr>
+</table></div>
+<p>Pay: ₱3 for a correct check, ₱1 for a wrong call, ₱20 for catching a fare evader.</p>
+<div class="tip">All station jobs: after 60 seconds idle you get a warning. Move or work within 15 seconds to keep your post.</div>
+</section>
+
+<section id="ticket">
+<h2>Ticket seller</h2>
+<p>Needs 66+ honor. Four windows, one per direction at each station.</p>
+<ol>
+<li>Read the whole request, including quantity, reload amount and any ID discount.</li>
+<li>Drag products from the <b>Ticket shelf</b> to the tray, check the total, then <b>Ask for payment</b>.</li>
+<li>When it says <b>Paid</b>, drag the right change from the <b>Cash drawer</b>. Leave it empty for exact payment.</li>
+<li>Press <b>Hand over ticket</b>.</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>Request</th><th class="n">Price</th></tr>
+<tr><td>Single journey</td><td class="n">₱15</td></tr>
+<tr><td>New MRT card</td><td class="n">₱30</td></tr>
+<tr><td>Reload</td><td class="n">₱50 or ₱100</td></tr>
+<tr><td>Single with student, senior or PWD ID (rank 3+)</td><td class="n">₱7</td></tr>
+</table></div>
+<p>Pay: ₱2 for exact payment, ₱4 when change is needed and you serve within 6 seconds, ₱3 after that. Wrong tickets or change pay nothing and cost 1 honor. Bigger orders unlock at ranks 2 and 3.</p>
+</section>
+
+<section id="janitor">
+<h2>Janitor</h2>
+<p>Needs 66+ honor. Two posts, one for each station.</p>
+<div class="tbl"><table>
+<tr><th>Task</th><th>Examples</th><th>Input</th><th class="n">Pay</th></tr>
+<tr><td><b>Pick up</b></td><td>Wrapper, cup, bottle, bag, newspaper</td><td>Tap</td><td class="n">₱2</td></tr>
+<tr><td><b>Mop</b></td><td>Small, medium or large spill</td><td>Hold 2 s</td><td class="n">₱3</td></tr>
+<tr><td><b>Clean</b></td><td>Dirty toilet or sink</td><td>Hold 2.5 s</td><td class="n">₱3</td></tr>
+</table></div>
+<p>Check the stalls, benches, hall, platform ends and both restrooms. Messes appear faster in rush hour, up to 8 open at a station.</p>
+</section>
+
+<section id="vendor">
+<h2>Vendor</h2>
+<p>Needs 66+ honor. Each side of each station has a Siomai stall and a Hotdog stall, but only two players can be Vendors at once across the server.</p>
+<ol>
+<li>Read the order and drag food from the <b>Food warmer</b> to the tray.</li>
+<li><b>Ask for payment</b>, give change like at the ticket window, then <b>Hand over order</b>.</li>
+<li>Stock starts at 10 of each item. Use <b>Restock</b> before taking payment, or hold the prompt at the supply box.</li>
+</ol>
+<p>Pay: ₱4 for a correct order within 8 seconds, ₱3 after that, plus ₱1 for each extra different item. Expect lunch orders from noon to 2 PM, so stock up early.</p>
+</section>
+
+<section id="pesos">
+<h2>Pesos and wages</h2>
+<div class="tbl"><table>
+<tr><th>Item</th><th class="n">Start</th><th>Used for</th></tr>
+<tr><td>Wallet</td><td class="n">₱200</td><td>Singles, card reloads, food and cosmetics</td></tr>
+<tr><td>MRT card</td><td class="n">₱30</td><td>₱15 on each tap-in</td></tr>
+<tr><td>Single journey</td><td class="n">None</td><td>One entry, used before the card</td></tr>
+</table></div>
+<p>At the <b>Ticket booth</b>, buy a single for ₱15 or reload ₱50 or ₱100 from your wallet. The low-balance warning shows below ₱30, so you may still have one ride left.</p>
+<p><b>Baon:</b> if your wallet drops below ₱20, it can be topped up to ₱50 once every 10 real minutes.</p>
+<h3>Staff wage</h3>
+<p>All five staff roles earn ₱4 per real minute on duty, up to ₱100, paid at closing. Your honor zone sets how much you keep: green 100%, yellow 50%, red nothing. Leave before closing and you miss it.</p>
+</section>
+
+<section id="honor">
+<h2>Honor</h2>
+<p>Honor starts at 100 and stays between 0 and 100.</p>
+<div class="tbl"><table>
+<tr><th>Zone</th><th class="n">Score</th><th>Roles</th><th class="n">Wage</th></tr>
+<tr><td class="g">Green</td><td class="n">80–100</td><td>All six</td><td class="n">100%</td></tr>
+<tr><td class="y">Yellow</td><td class="n">66–79</td><td>Passenger and station jobs</td><td class="n">50%</td></tr>
+<tr><td class="r">Red</td><td class="n">0–65</td><td>Passenger only</td><td class="n">0%</td></tr>
+</table></div>
+<h3>Gain honor</h3>
+<div class="chips"><span>+1 each minute riding, walking or driving</span><span>+1 finished trip</span><span>+1 Perfect stop</span><span>+1 on-time stop</span></div>
+<h3>Lose honor</h3>
+<div class="chips"><span>−15 caught evading a fare</span><span>−10 NPC takeover</span><span>−10 prolonged crawling</span><span>−8 skipped station</span><span>−5 leaving before green</span><span>−3 heavy overspeed</span><span>−3 holding doors too long</span><span>−1 wrong ticket or order</span></div>
+<p>You can gain up to 5 honor a minute. To recover, ride as a Passenger, pay at the gate and finish trips.</p>
+</section>
+
+<section id="ranks">
+<h2>Ranks and awards</h2>
+<p>Each job keeps its own XP, earned from task pay. Promotion needs green honor, but XP still builds in yellow.</p>
+<div class="tbl"><table>
+<tr><th>Rank</th><th class="n">XP</th><th class="n">Pay rate</th><th>Lanyard</th></tr>
+<tr><td>1</td><td class="n">0</td><td class="n">100%</td><td>Blue</td></tr>
+<tr><td>2</td><td class="n">150</td><td class="n">105%</td><td>Bronze</td></tr>
+<tr><td>3</td><td class="n">2,000</td><td class="n">110%</td><td>Silver</td></tr>
+<tr><td>4</td><td class="n">7,500</td><td class="n">115%</td><td>Gold</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Role</th><th>Rank 1</th><th>Rank 2</th><th>Rank 3</th><th>Rank 4</th></tr>
+<tr><td>Driver</td><td>Trainee Driver</td><td>Driver</td><td>Senior Driver</td><td>Chief Driver</td></tr>
+<tr><td>Guard</td><td>Trainee Guard</td><td>Guard</td><td>Senior Guard</td><td>Head Guard</td></tr>
+<tr><td>Ticket seller</td><td>Trainee Cashier</td><td>Cashier</td><td>Senior Cashier</td><td>Booth Supervisor</td></tr>
+<tr><td>Janitor</td><td>Trainee Janitor</td><td>Janitor</td><td>Senior Janitor</td><td>Head Janitor</td></tr>
+<tr><td>Vendor</td><td>New Vendor</td><td>Vendor</td><td>Senior Vendor</td><td>Stall Master</td></tr>
+</table></div>
+<p>Higher ranks add uniform details: a bronze chevron at rank 2, two silver chevrons at rank 3 and gold stars on both sleeves at rank 4.</p>
+<h3>Commuter titles</h3>
+<div class="chips"><span>0–2 trips: New Commuter</span><span>3–9: Regular Commuter</span><span>10–49: Suki</span><span>50+: EDSA Veteran</span></div>
+<p>Finish at least one trip each UTC day (8 AM in the Philippines) to keep your streak going.</p>
+<h3>Employee of the Day</h3>
+<p>At closing, the top earner in each staff role wins ₱50 and the title for the next day. You need at least ₱30 in task pay and 5 minutes on duty in that job to qualify.</p>
+</section>
+
+<section id="g-events">
+<h2>Random events</h2>
+<p>Events start on their own when at least two players are on, up to two a day, and never during rush hour. Being nearby isn't enough to get paid. You have to help.</p>
+<h3>Lost Child</h3>
+<p>Read the clue card. The Ticket seller can <b>Announce</b>, a Guard can <b>Check station cameras</b> for a clue, and anyone else can find the person and lead them to the booth. Leading the reunion alone pays ₱25.</p>
+<h3>Found Bag</h3>
+<p>A Passenger reports the bag, a Guard checks the name tag and delivers it, and the Ticket seller calls the owner. Everyone who helps gets ₱25 plus a role bonus.</p>
+<h3>Flooding</h3>
+<p>A Guard places a cone, a Passenger guides commuters with <b>Dito po</b>, and a Janitor mops three marked spots. Up to ₱40 each.</p>
+<h3>Scanner outage and robbery</h3>
+<p>Guards check bags by hand and catch thieves matching the radio description for ₱20 each. A Janitor can <b>Repair scanner</b> for ₱10. Passengers, watch your wallet.</p>
+<h3>Train malfunction</h3>
+<p>A train stops between stations. The Driver reports it and releases the doors, Passengers walk the <b>Safe walkway</b>, and staff at the next station count arrivals, serve water and refund fares.</p>
+</section>
+
+<section id="needs">
+<h2>Needs and food</h2>
+<p>Watch three meters: <b>Food</b>, <b>Drink</b> and <b>CR</b>. If any hits critical, you walk slower and can't sprint.</p>
+<div class="tbl"><table>
+<tr><th>Stall</th><th>Item</th><th class="n">Price</th><th>Effect</th></tr>
+<tr><td>Siomai</td><td>Siomai</td><td class="n">₱25</td><td>Food +50</td></tr>
+<tr><td>Siomai</td><td>Gulaman</td><td class="n">₱15</td><td>Drink +30</td></tr>
+<tr><td>Hotdog</td><td>Hotdog on a stick</td><td class="n">₱20</td><td>Food +30</td></tr>
+<tr><td>Hotdog</td><td>Hotdog in a bun</td><td class="n">₱25</td><td>Food +40</td></tr>
+<tr><td>Hotdog</td><td>Water</td><td class="n">₱15</td><td>Drink +35</td></tr>
+</table></div>
+<p>Food goes into 4 slots, up to 3 of the same item each. No eating or drinking on the train, so eat on the platform first. For CR, find the restroom and hold <b>Use toilet</b> for 2 seconds.</p>
+</section>
+
+<section id="settings">
+<h2>Settings</h2>
+<div class="tbl"><table>
+<tr><th>Setting</th><th>Choices</th><th>Default</th></tr>
+<tr><td>Text language</td><td>English, Filipino, Both</td><td>English</td></tr>
+<tr><td>Route guidance</td><td>Auto, Full, Off</td><td>Auto</td></tr>
+<tr><td>Trainee assist</td><td>On, Off</td><td>On</td></tr>
+<tr><td>Reduced motion</td><td>On, Off</td><td>Off</td></tr>
+<tr><td>Graphics</td><td>Auto, Low, Medium, High</td><td>Auto</td></tr>
+<tr><td>Train sounds, announcements, effects</td><td>0–100%</td><td>100%</td></tr>
+</table></div>
+<p>Set Route guidance to <b>Full</b> for the most help finding your way. On a busy phone, start on Low graphics and lower the NPC amount. Phones show fewer detailed avatars, especially on moving trains.</p>
+</section>
+
+<section id="saving">
+<h2>What carries over</h2>
+<div class="tbl"><table>
+<tr><th>Kept between sessions</th><th>Starts fresh</th></tr>
+<tr><td>Wallet, card balance, unused single, Baon timer</td><td>Your role, post and place in a queue</td></tr>
+<tr><td>Honor, XP, ranks, commuter title and streak</td><td>Current trip steps and today's duty time</td></tr>
+<tr><td>Needs and stored food</td><td>Item in hand and stamina</td></tr>
+<tr><td>Settings and owned cosmetics</td><td>Events in progress and the crowd</td></tr>
+</table></div>
+<p>Buy cosmetics at a station kiosk under <b>Shop</b> and equip them in <b>Inventory</b>.</p>
+</section>
+
+<section id="glossary">
+<h2>Glossary</h2>
+<div class="tbl"><table>
+<tr><th>Word</th><th>Meaning</th></tr>
+<tr><td>EDSA</td><td>Epifanio de los Santos Avenue, the road the line follows</td></tr>
+<tr><td>NB / SB</td><td>Northbound / southbound</td></tr>
+<tr><td>Baon</td><td>Allowance for the day</td></tr>
+<tr><td>Suki</td><td>Regular customer, and the third commuter title</td></tr>
+<tr><td>Sukli</td><td>Change given to a customer</td></tr>
+<tr><td>Takilya</td><td>Ticket booth</td></tr>
+<tr><td>Salamat po / Dito po</td><td>Thank you / this way, politely</td></tr>
+<tr><td>Siomai / Gulaman</td><td>Dumplings / a sweet jelly drink</td></tr>
+<tr><td>CR</td><td>Comfort room, meaning restroom</td></tr>
+<tr><td>PWD</td><td>Person with a disability, a discount ID</td></tr>
+<tr><td>Stud</td><td>The game's distance unit</td></tr>
+</table></div>
+</section>
+
+<section id="faq" style="border-bottom:0">
+<h2>FAQ</h2>
+<div class="tbl"><table>
+<tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Where should I start?</td><td>Pick Passenger and ride from North Ave SB to Quezon Ave.</td></tr>
+<tr><td>Why is this gate exit only?</td><td>It's the arrival side. Board SB at North Ave or NB at Quezon Ave.</td></tr>
+<tr><td>Why can't I enter with money in my wallet?</td><td>The gate needs a single or ₱15 on your card. Visit the booth first.</td></tr>
+<tr><td>Why didn't getting off finish my trip?</td><td>You still need to <b>Tap out</b> at the exit gate.</td></tr>
+<tr><td>Why can't I drive?</td><td>You need 80+ honor, a free train and a station handover.</td></tr>
+<tr><td>Why is the train stuck on yellow?</td><td>Doors may still be closing or a train ahead is too close.</td></tr>
+<tr><td>Why is Vendor full with empty stalls?</td><td>Only two players can be Vendors at once.</td></tr>
+<tr><td>Why didn't an event happen today?</td><td>Events need two players and enough time in the right part of the day.</td></tr>
+<tr><td>Will I keep my job after rejoining?</td><td>Your XP and ranks stay, but pick your role again.</td></tr>
+</table></div>
+</section>
+
+</main>
+</div>
+</div>
+
+<a class="totop" href="#top" aria-label="Back to top"></a>
+<div class="route" aria-hidden="true"></div>
+<footer style="background:var(--dark);color:#cfd4db">
+<div style="max-width:1040px;margin:0 auto;padding:44px 16px 40px;font-size:13px">
+<p style="margin:0 0 14px;font-weight:800;font-size:18px;color:#fff">Manila<span style="color:var(--yellow);font-style:italic">.station</span> <span style="font-weight:400;font-size:13px;color:#8c94a0;margin-left:10px">by Worker Ant Games</span></p>
+<p style="margin:0 0 18px;color:#fff">A roleplay commute on Metro Manila's busiest line.</p>
+<p style="margin:0 0 4px">© 2026 Worker Ant Games. Manila Train Station is a fan-made roleplay game on Roblox.</p>
+<p style="margin:0">Not affiliated with or endorsed by any real rail operator. The map, stations and schedule describe this game only.</p>
+</div>
+</footer>
+<script>
+(function(){var d=document.documentElement,last=scrollY,css=window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()');d.classList.add('js');if(!css)d.classList.add('nosd');
+function f(){var y=scrollY,max=d.scrollHeight-innerHeight;if(!css)d.style.setProperty('--p',max>0?Math.min(1,y/max):0);
+d.classList.toggle('down',y>=120);if(y>last+2)d.classList.remove('back');else if(y<last-2)d.classList.add('back');last=y}
+addEventListener('scroll',f,{passive:true});f()})();
+</script>
+</body>
+</html>
