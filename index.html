@@ -23,7 +23,7 @@ a:focus-visible,label:focus-visible,.store:focus-visible{outline:3px solid var(-
 .navband a{position:relative;padding:6px 0}
 .navband a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .2s}
 .navband a:hover::after{transform:scaleX(1)}
-@media (max-width:620px){.topbar>div{gap:14px}.navband{gap:16px !important;font-size:14px !important}}
+@media (max-width:620px){.topbar>div{gap:14px}.logo{font-size:16px !important}.navband{gap:16px !important;font-size:14px !important}}
 /* store tiles */
 .store{position:relative;overflow:hidden;transition:background-color .2s,box-shadow .2s}
 .store::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(115deg,transparent 0 40%,rgba(255,255,255,.14) 40% 60%,transparent 60%);transition:left .35s}
@@ -121,7 +121,7 @@ html.nosd:not(.down) .track{transform:translateY(-100%);visibility:hidden}
 <header>
 <div class="topbar" style="position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.08)">
 <div style="max-width:1040px;margin:0 auto;padding:0 16px;height:46px;display:flex;align-items:center;gap:28px">
-<a href="#top" style="display:flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none;font-weight:800;font-size:20px;white-space:nowrap"><span style="width:16px;height:16px;border-radius:50%;background:var(--blue);box-shadow:6px 6px 0 -2px var(--yellow)"></span>Manila<span style="color:var(--blue);font-style:italic">.station</span></a>
+<a class="logo" href="#top" style="display:flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none;font-weight:800;font-size:20px;white-space:nowrap"><span style="width:16px;height:16px;border-radius:50%;background:var(--blue);box-shadow:6px 6px 0 -2px var(--yellow)"></span>Manila <span style="color:var(--blue)">Train Station</span></a>
 <nav class="navband" style="display:flex;align-items:center;height:30px;padding:0 26px;gap:22px;font-size:15px;overflow-x:auto;white-space:nowrap"><a href="#roles" style="color:var(--fg);text-decoration:none">Roles</a><a href="#events" style="color:var(--fg);text-decoration:none">Events</a><a href="#more" style="color:var(--fg);text-decoration:none">Progress</a><a href="#day" style="color:var(--fg);text-decoration:none">Service day</a><a href="#guide" style="color:var(--fg);text-decoration:none">Guide</a><a href="#play" style="color:var(--blue);text-decoration:none;font-weight:700">Play</a></nav>
 </div>
 </div>
@@ -711,7 +711,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <div class="route" aria-hidden="true"></div>
 <footer style="background:var(--dark);color:#cfd4db">
 <div style="max-width:1040px;margin:0 auto;padding:44px 16px 40px;font-size:13px">
-<p style="margin:0 0 14px;font-weight:800;font-size:18px;color:#fff">Manila<span style="color:var(--yellow);font-style:italic">.station</span> <span style="font-weight:400;font-size:13px;color:#8c94a0;margin-left:10px">by Worker Ant Games</span></p>
+<p style="margin:0 0 14px;font-weight:800;font-size:18px;color:#fff">Manila <span style="color:var(--yellow)">Train Station</span> <span style="font-weight:400;font-size:13px;color:#8c94a0;margin-left:10px">by Worker Ant Games</span></p>
 <p style="margin:0 0 18px;color:#fff">A roleplay commute on Metro Manila's busiest line.</p>
 <p style="margin:0 0 4px">© 2026 Worker Ant Games. Manila Train Station is a fan-made roleplay game on Roblox.</p>
 <p style="margin:0">Not affiliated with or endorsed by any real rail operator. The map, stations and schedule describe this game only.</p>
